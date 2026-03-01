@@ -1,0 +1,30 @@
+//
+//  test_StatAggregator.cpp
+//  高性能日志数据分析与可视化系统
+//
+//  Created by 张宗煜 on 2025/9/28.
+//
+
+#include "LogParser.hpp"
+#include "StatAggregator.hpp"
+#include <iostream>
+
+int main() {
+    // 1. 创建解析器
+    LogParser parser("../../data/sample_logs/access.log");
+    parser.parse();
+
+    // 2. 获取日志条目
+    const auto& entries = parser.getEntries(); // 确保 getEntries() 返回引用
+
+    // 3. 创建统计对象
+    StatAggregator aggregator("../../data/sample_logs/access.log");
+
+    // 4. 统计日志
+    aggregator.stat(entries);
+
+    // 5. 打印结果
+    aggregator.show();
+
+    return 0;
+}

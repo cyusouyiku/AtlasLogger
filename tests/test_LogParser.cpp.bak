@@ -1,0 +1,30 @@
+//
+//  test_LogParser.cpp
+//  高性能日志数据分析与可视化系统
+//
+//  Created by 张宗煜 on 2025/9/27.
+//
+
+#include "LogParser.hpp"
+
+#include <iostream>
+
+int main(){
+    LogParser parser("../../data/sample_logs/access.log");
+    parser.parse();
+    
+    const auto& entries = parser.getEntries();
+    std::cout << "Parsed " << entries.size() << " log entries" << std::endl;
+    
+    // 打印前几条日志条目作为测试
+    for (const auto& entry : entries) {
+        std::cout << "IP: " << entry.ip 
+                  << " | Time: " << entry.timestamp 
+                  << " | Method: " << entry.method 
+                  << " | URL: " << entry.url 
+                  << " | Status: " << entry.status 
+                  << " | Size: " << entry.size << std::endl;
+    }
+    
+    return 0;
+}

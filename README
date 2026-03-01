@@ -1,0 +1,82 @@
+项目计划书
+项目名称：高性能日志数据分析与可视化系统
+
+实现一个可以在Linux下处理大规模日志文件的C++高性能分析工具
+支持多线程数据读取，统计和分析聚合
+输出结构化结果，可以通过Python或者前端工具可视化展示
+可处理多种日志格式（Apache/Nginx/自定义）
+目标是让结果可视化、可量化，直接体现性能优化能力
+
+技术栈：
+编程语言：C++，Python
+并发：std::thread / ThreadPool / Linux pthread
+文件IO：mmap / ifstream
+数据结构：STL（map, unordered_map, vector）
+可视化：Python matplotlib / Plotly / HTML + JS
+日志格式解析：正则 / 自定义解析器
+构建工具：CMake
+
+项目模块；
+日志读取模块
+日志解析模块
+统计分析模块
+结果输出模块
+可视化模块
+
+可扩展功能：
+增加警报模块
+
+应用场景：一家大型电商网站每天会产生上百 GB 的访问日志（Nginx/Apache），记录每个请求的 IP、访问时间、请求 URL、状态码、响应时间等信息
+产品经理和运维团队希望：
+1.    发现高访问量页面（热点商品、促销页面）
+2.    分析用户访问行为（访问时段、地域分布）
+3.    检测异常流量或攻击（DDoS、爬虫）
+4.    统计页面性能指标（响应时间、失败率）
+
+传统方法：用 Python 或 Shell 处理大日志文件速度慢，容易卡死或内存溢出，统计和可视化结果分散，分析效率低。
+本系统优势：C++ + 多线程 + mmap 高速读取 GB 级日志，实时解析聚合并输出结构化数据（CSV/JSON），自动检测异常流量，同时生成可视化图表，分析效率大幅提升。
+
+log_analysis_system/
+│
+├─ CMakeLists.txt                  # CMake 构建文件
+├─ README.md                       # 项目说明、安装和使用方法
+├─ LICENSE                         # 开源协议（如 MIT/GPL）
+│
+├─ include/                        # 头文件
+│   ├─ LogParser.h                 # 日志解析类定义
+│   ├─ StatsAggregator.h           # 数据聚合统计类定义
+│   ├─ AnomalyDetector.h           # 异常检测类定义
+│   ├─ Visualizer.h                # 可视化类定义（生成图表/JSON）
+│   └─ Utils.h                     # 工具函数，如时间解析、字符串处理等
+│
+├─ src/                            # 源文件
+│   ├─ main.cpp                     # 主程序入口
+│   ├─ LogParser.cpp                # 日志解析实现
+│   ├─ StatsAggregator.cpp          # 数据聚合统计实现
+│   ├─ AnomalyDetector.cpp          # 异常检测实现
+│   ├─ Visualizer.cpp               # 可视化实现
+│   └─ Utils.cpp                     # 工具函数实现
+│
+├─ data/                           # 示例日志及输出文件
+│   ├─ sample_logs/                # 示例日志文件（GB 级别可放这里）
+│   ├─ output_csv/                 # 生成的 CSV 文件
+│   └─ output_json/                # 生成的 JSON 文件
+│
+├─ scripts/                        # 辅助脚本（可选）
+│   ├─ preprocess_logs.sh           # 对日志做预处理的 Bash 脚本
+│   └─ plot_results.py              # 用 Python 画图或生成 HTML 可视化
+│
+├─ tests/                          # 测试代码a
+│   ├─ test_LogParser.cpp           # 单元测试日志解析
+│   ├─ test_StatsAggregator.cpp     # 单元测试统计
+│   └─ test_AnomalyDetector.cpp     # 单元测试异常检测
+│
+└─ docs/                           # 项目文档
+    ├─ architecture.md             # 系统架构设计文档
+    ├─ usage.md                    # 使用手册
+    └─ benchmark.md                # 性能测试结果及分析
+
+统计重点
+IP，时间，URL，状态码，referer（来源）和User-Agent（客户端信息）
+
+书写顺序LogParser → StatsAggregator → AnomalyDetector → Visualizer
